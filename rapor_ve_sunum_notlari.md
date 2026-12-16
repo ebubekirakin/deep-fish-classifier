@@ -1,5 +1,7 @@
 # Görüntü İşleme ile Balık Türü Tespit Sistemi
 
+> **Güncelleme notu (16 Aralık 2026):** Veri bölme yöntemi, çoğaltılmamış kaynak fotoğrafları kullanacak şekilde değiştirildi. Aşağıdaki önceki eğitim/test rakamları yeni protokolle doğrulanmış değildir; Colab notebook’u baştan çalıştırdıktan sonra güncel sonuçlarla değiştirilmelidir.
+
 ## 1. Sunum içeriği ve konuşma notları
 
 ### Slayt 1 — Görüntü İşleme ile Balık Türü Tespiti
@@ -23,11 +25,11 @@
 ### Slayt 3 — Veri Seti
 
 - Kaggle’daki “A Large Scale Fish Dataset” kullanıldı.
-- Dokuz sınıfın her birinden 1.000 fotoğrafla toplam 9.000 fotoğraf kullanıldı; GT (doğru maske) klasörleri sınıflandırmaya alınmadı.
-- Veri, sınıf oranlarını koruyarak train/validation/test olarak %70/%15/%15 ayrıldı: 6.300 / 1.350 / 1.350 fotoğraf.
-- Test raporunda her sınıf için 150 fotoğraf (toplam 1.350) bulunuyor.
+- Her sınıfın dış klasöründeki çoğaltılmamış kaynak fotoğraflar kullanıldı; sınıf başına ve toplam görsel sayısı yeni Colab çıktısından eklenecek: [YENİ SONUÇ]. GT maskeleri ve türetilmiş kopyalar kullanılmadı.
+- Kaynak fotoğraflar sınıf oranlarını koruyarak train/validation/test olarak %70/%15/%15 ayrıldı: [YENİ SONUÇ].
+- Sınıf başına test fotoğrafı sayısı ve toplam test sayısı: [YENİ SONUÇ].
 
-**Konuşma metni:** Veri setinde dokuz balık türü var. Her türün fotoğraf klasörlerini kullandım, GT adı verilen doğru segmentasyon maskelerini dışarıda bıraktım. Train modelin öğrendiği, validation eğitim sırasında kontrol ettiğim, test ise en son ölçüm için ayırdığım kümedir. Test raporunda her sınıftan 150 fotoğraf yer alıyor.
+**Konuşma metni:** Veri setinde dokuz balık türü var. Her türün fotoğraf klasörlerini kullandım, GT adı verilen doğru segmentasyon maskelerini dışarıda bıraktım. Train modelin öğrendiği, validation eğitim sırasında kontrol ettiğim, test ise en son ölçüm için ayırdığım kümedir. Sınıf ve test fotoğrafı sayıları notebook çıktısında görülebilir; bu sayılar eski bölmeden farklıdır.
 
 ### Slayt 4 — Yöntem: Ön İşleme, CNN ve ViT
 
@@ -42,24 +44,24 @@
 
 | Model | Test doğruluğu | Macro F1 | Parametre | Ağırlık dosyası | Eğitim süresi | Görsel başına tahmin |
 |---|---:|---:|---:|---:|---:|---:|
-| MobileNetV2 | %99,852 | %99,852 | 2.235.401 | 8,765 MB | 7,313 dk | 1,207 ms |
-| ViT-Tiny | %100,000 | %100,000 | 5.526.153 | 21,138 MB | 7,212 dk | 1,394 ms |
+| MobileNetV2 | [YENİ SONUÇ] | [YENİ SONUÇ] | 2.235.401 | [YENİ SONUÇ] | [YENİ SONUÇ] | [YENİ SONUÇ] |
+| ViT-Tiny | [YENİ SONUÇ] | [YENİ SONUÇ] | 5.526.153 | [YENİ SONUÇ] | [YENİ SONUÇ] | [YENİ SONUÇ] |
 
 *Macro F1, her sınıf için hesaplanan F1 değerlerinin eşit ağırlıklı ortalamasıdır.*
 
-- ViT-Tiny bu test ayrımında 1.350 fotoğrafın tamamını doğru tahmin etti; MobileNetV2 iki fotoğrafı yanlış tahmin etti.
-- MobileNetV2’nin iki hatası da gerçek Sea Bass fotoğraflarında: biri Black Sea Sprat, biri Gilt-Head Bream tahmin edildi. ViT-Tiny’de hata görülmedi.
-- En çok karışan çiftlerde eşitlik var: Sea Bass ↔ Black Sea Sprat ve Sea Bass ↔ Gilt-Head Bream; her çiftte bir hata.
-- ViT-Tiny’nin sonucu 0,148 yüzde puanı daha yüksek; buna karşılık model ve ağırlık dosyası daha büyük, tahmin süresi az miktarda daha uzun.
+- Doğru/yanlış tahmin sayıları yeni çalıştırmanın test çıktısından eklenecek: [YENİ SONUÇ].
+- Sınıf bazlı hatalar yeni çalıştırmanın confusion matrix çıktısından yorumlanacak: [YENİ SONUÇ].
+- En çok karışan sınıf çifti/çiftleri: [YENİ SONUÇ].
+- Modellerin başarı, boyut ve hız farkları yeni karşılaştırma tablosuna göre yorumlanacak: [YENİ SONUÇ].
 
-**Konuşma metni:** Testte MobileNetV2 yüzde 99,852, ViT-Tiny ise yüzde 100 doğruluk elde etti. Aradaki fark yaklaşık 0,15 yüzde puanı; MobileNetV2 yalnızca iki fotoğrafta yanıldı. İki hata da Sea Bass fotoğraflarıydı. ViT-Tiny bu testte tam doğru sonuç verdi ama daha büyük bir model ve fotoğraf başına tahmini biraz daha yavaş.
+**Konuşma metni:** Yeni kaynak-fotoğraf ayrımındaki doğruluk, hata sayısı ve süreler notebook yeniden çalıştırılınca eklenecek: [YENİ SONUÇ]. Önceki yüksek skorlar çoğaltılmış görüntüler arasındaki sızıntı ihtimali nedeniyle nihai sonuç olarak kullanılmamalıdır.
 
 ### Slayt 6 — Demo ve Sonuç
 
 - Gradio demosunda fotoğraf yüklenip MobileNetV2 veya ViT-Tiny seçilebiliyor; Colab çıktısındaki geçici paylaşım bağlantısı en fazla bir hafta gösterildi.
 - Arayüz en olası üç türü olasılıklarıyla gösteriyor.
-- Örnek bir denemede sonuçlar Trout %51 ve Red Mullet %49 çıktı; gerçek etiketi bilinmediği için tahmin doğrulanmadı.
-- Bu test ayrımında ViT-Tiny önde; sonuçlar farklı arka plan ve gerçek yaşam fotoğraflarında aynı başarıyı garanti etmiyor.
+- Demo örnek tahminleri yeni model ağırlıklarıyla yeniden denenmelidir; gerçek etiketi bilinmeyen bir tahmini doğrulanmış başarı olarak sunmayın.
+- Güncel modeller yeniden eğitildikten sonra sonuç farkı eklenecek; veri seti farklı arka plan ve gerçek yaşam fotoğraflarındaki başarıyı garanti etmez.
 
 **Konuşma metni:** Son olarak iki modeli deneyebileceğim basit bir arayüz hazırladım. Kullanıcı fotoğraf yükleyip modeli seçince en olası üç türü görebiliyor. Örnek denemede ilk iki olasılık birbirine çok yakındı; bu, modelin kararsız olabileceğini gösteriyor. Sonuçlar umut verici, ancak daha çeşitli gerçek fotoğraflarla ayrıca değerlendirilmesi gerekir.
 
@@ -84,13 +86,13 @@
    Accuracy tüm tahminlerdeki genel doğru oranıdır. Precision bir sınıf diye tahmin edilenlerin ne kadarının doğru olduğunu, recall o sınıftaki gerçek fotoğrafların ne kadarının bulunduğunu gösterir. F1 precision ve recall’ı birlikte özetler.
 
 7. **Confusion matrix nasıl okunur, sizde ne gösterdi?**  
-   Satırlar gerçek, sütunlar tahmin edilen sınıftır; köşegen doğru tahminleri gösterir. MobileNetV2 iki Sea Bass fotoğrafını yanlış sınıflandırdı; ViT-Tiny testte hata yapmadı.
+   Satırlar gerçek, sütunlar tahmin edilen sınıftır; köşegen doğru tahminleri gösterir. Güncel confusion matrix yorumu: [YENİ SONUÇ].
 
 8. **Overfitting (aşırı öğrenme) var mı?**  
-   Grafiklerde train başarısı ile validation başarısının belirgin biçimde ayrıştığı klasik bir işaret görülmedi. Ancak bu, gerçek dünyada aşırı öğrenme olmayacağını kanıtlamaz; veri setinin sınırlılıkları da sonucu etkileyebilir.
+   Yeni eğitim/validation eğrileri incelenmeden overfitting hakkında kesin yorum yapılamaz. Önceki eğriler eski veri bölmesine aitti; güncel eğrileri yeniden çalıştırıp değerlendirin.
 
 9. **ViT neden daha yüksek sonuç verdi?**  
-   Bu test ayrımında ViT-Tiny iki hatayı da yapmadı, MobileNetV2 ise iki hata yaptı. Fark yalnızca iki fotoğraf olduğu için bunu her durumda ViT daha iyidir diye yorumlamıyorum; mimari fark olası açıklamalardan biridir, tek başına kanıt değildir.
+   Güncel test sonuçları henüz üretilmedi. Sonuçlar geldiğinde farkı bu veri ayrımıyla sınırlı yorumlayın; tek başına genel üstünlük kanıtı saymayın.
 
 10. **Veri artırma ne işe yaradı ve projeyi nasıl geliştirirdin?**  
     Eğitimde yatay çevirme ve döndürme modele farklı görünümler sunmak için kullanıldı. Gelecekte farklı arka planlardan daha çok fotoğraf toplar, aynı kaynaktan türetilmiş görüntüleri aynı veri kümesinde tutacak bir ayırma yöntemi dener ve dokuz sınıf dışı fotoğrafları tanımama yeteneği eklerdim.
@@ -100,9 +102,9 @@
 1. **Veri çeşitliliği sınırlı:** Dokuz sınıf var ve çekim koşulları, arka planlar ile kamera açıları gerçek hayattaki tüm çeşitliliği yansıtmıyor olabilir. Daha farklı ortam ve cihazlardan fotoğraf eklenebilir.
 2. **Önceden artırılmış veri ve olası benzer örnekler:** Veri setinin yayımlanmış açıklaması fotoğrafların çevrilip döndürülerek artırıldığını belirtiyor. Görüntü bazında rastgele bölme, benzer dönüşümlerin train ve testte yer almasına yol açmış olabilir; bu nedenle yüksek test skorları iyimser olabilir. Gelecek çalışmada artırma, kaynak fotoğraflara göre veri ayrıldıktan sonra yapılmalı. [Kaynak veri seti açıklaması](https://github.com/DiclehanOguzhan/A-Large-Scale-Fish-Dataset)
 3. **Sınıf kapsamı:** Model yalnızca dokuz türden birini seçiyor. Bilinmeyen bir tür veya balık olmayan görüntü için ayrı “tanınmıyor” seçeneği yok.
-4. **Test kapsamı:** Testte her sınıftan 150 görsel vardı. Bu sonuçlar bu veri ayrımını anlatır; daha geniş ve bağımsız bir veri üzerinde ayrıca doğrulama gerekir.
+4. **Test kapsamı:** Örnek sayısı ve sınıf başına test dağılımı yeni çalıştırma çıktısından alınmalı. Ayrı çekim ortamlarından bağımsız fotoğraflarla ek değerlendirme gerekir.
 5. **Çalışma ortamı ve model maliyeti:** Demo Colab açık kaldığı sürece çalışır, paylaşım bağlantısı geçicidir. ViT-Tiny’nin parametre ve dosya boyutu MobileNetV2’den büyük; daha kalıcı kullanımda hız, depolama ve barındırma seçenekleri ayrıca incelenmeli.
 
 ## Sonuç özeti
 
-Bu test ayrımında ViT-Tiny %100, MobileNetV2 %99,852 test doğruluğuna ulaştı. Fark küçük olup MobileNetV2’nin iki Sea Bass hatasından kaynaklandı. ViT-Tiny biraz daha büyük ve tahmin başına biraz daha yavaş olduğundan, hangi modelin tercih edileceği yalnızca doğruluğa değil çalışma gereksinimlerine de bağlıdır. Veri setinin artırma geçmişi ve kontrollü yapısı nedeniyle sonuçları tüm gerçek yaşam koşullarına genellememek gerekir.
+Güncel protokolle yeniden çalıştırma tamamlanmadı. Test doğruluğu, Macro F1, confusion matrix ve süre bilgilerini yeni Colab çıktısından buraya aktarın. Verinin kaynak fotoğraflarla sınırlandırılması kopya sızıntısı riskini azaltır; aynı balığın farklı karelerini ve dar çekim ortamını tamamen ortadan kaldırmaz.
