@@ -2,7 +2,9 @@
 
 ## Arşivdeki değişiklik
 
-Güncel arşiv: `Fish_Dataset_augmented.zip` (**3.45 GiB**, sıkıştırılmış). Arşiv yapısında `NA_Fish_Dataset` hâlâ 430 kaynak dosya içeriyor. Eklenenler, `Fish_Dataset/Fish_Dataset/<sınıf>/<sınıf>/01001+` altında **224 augmented RGB görsel**. Her sınıfta mevcut 1000’e ek olarak 15–29 görüntü var. `... GT` klasörlerinde sınıf başına 1000 maske var; yeni 224 görsel için ek maske görünmüyor.
+Güncel arşiv: `Fish_Dataset_augmented.zip` (**3.45 GiB**, sıkıştırılmış). Orijinale dokunmadan üç ayrı V4 paketi hazırlandı: `Fish_Dataset_v4_curated.zip` mevcut veri yapısını koruyup yalnızca 224 yeni 01001+ RGB ekini dışarıda bırakır; `Fish_Dataset_v4_sources_only.zip` yalnızca 430 NA kaynak fotoğrafını içerir; `Fish_Dataset_v4_unverified_additions.zip` dışarı alınan 224 ek görseli ayrı tutar. Böylece veri kaybı yoktur ve ekler ana fold verisine karışmaz.
+
+Colab denetim notebook’u hafif kaynak paketini kullanır; ek arşiv isteğe bağlıdır. Tam curated kopyada eski augmented görüntüler ve maskeler korunur, yalnızca 224 yeni ek çıkarılmıştır. Arşiv yapısında `NA_Fish_Dataset` hâlâ 430 kaynak dosya içeriyor. Eklenenler, `Fish_Dataset/Fish_Dataset/<sınıf>/<sınıf>/01001+` altında **224 augmented RGB görsel**. Her sınıfta mevcut 1000’e ek olarak 15–29 görüntü var. `... GT` klasörlerinde sınıf başına 1000 maske var; yeni 224 görsel için ek maske görünmüyor.
 
 | Sınıf | NA kaynak | Yeni augmented ek | Bölme için kaynak grup sayısı (pHash ≤6) | Fold 1 | Fold 2 | Fold 3 | Fold 4 | Fold 5 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -32,4 +34,4 @@ Ek görselleri 430 bağımsız kaynak fotoğraf gibi saymadım. Dosyalar artır�
 - Eşik üstü pHash 7–12 benzerlikleri halen belirsizdir. Önceki splitte bu aralıkta 181 çapraz-fold aday bulundu; bunlar kesin kopya sayılmaz ancak görsel raporunda incelenmelidir.
 - pHash ≤6 ile oluşan 386 grup, **386 bağımsız balık demek değildir**; sadece benzerlik temelli korumalı bölme gruplarıdır.
 
-Görsel çift galerisi: [`gorsel_karsilastirma_raporu.html`](gorsel_karsilastirma_raporu.html). Colab veri denetim notebook’u: [`balik_turu_tespiti_v4.ipynb`](../balik_turu_tespiti_v4.ipynb). Model eğitimi yapılmaz.
+Tam temizlenmiş kopya: [`Fish_Dataset_v4_curated.zip`](../Fish_Dataset_v4_curated.zip). V4 kaynak paketi: [`Fish_Dataset_v4_sources_only.zip`](../Fish_Dataset_v4_sources_only.zip). Ayrılmış ek görseller: [`Fish_Dataset_v4_unverified_additions.zip`](../Fish_Dataset_v4_unverified_additions.zip). Eklerin listesi: [`eklenen_gorsel_manifesti.csv`](eklenen_gorsel_manifesti.csv). Görsel çift galerisi: [`gorsel_karsilastirma_raporu.html`](gorsel_karsilastirma_raporu.html). Colab veri denetim notebook’u: [`balik_turu_tespiti_v4.ipynb`](../balik_turu_tespiti_v4.ipynb). Model eğitimi yapılmaz.
