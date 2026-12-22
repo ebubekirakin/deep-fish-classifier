@@ -17,6 +17,18 @@ MODEL_DOSYALARI = {
     "ViT-Tiny": ("ViT-Tiny.pth", "ViT-Tiny_ayarlar.json"),
 }
 
+TURKCE_TURLER = {
+    "Black Sea Sprat": "Karadeniz çaçası",
+    "Gilt Head Bream": "Çipura",
+    "Horse Mackerel": "İstavrit",
+    "Red Mullet": "Barbunya",
+    "Red Sea Bream": "Kırmızı deniz çipurası",
+    "Sea Bass": "Levrek",
+    "Shrimp": "Karides",
+    "Striped Red Mullet": "Tekir",
+    "Trout": "Alabalık",
+}
+
 modeller = {}
 sinif_adlari = None
 
@@ -73,7 +85,7 @@ def tahmin_et(goruntu, model_adi):
 
     en_iyi = torch.topk(olasiliklar, k=min(3, len(sinif_adlari)))
     return {
-        sinif_adlari[i]: p
+        f"{sinif_adlari[i]} ({TURKCE_TURLER.get(sinif_adlari[i], 'Türkçe adı yok')})": p
         for p, i in zip(
             en_iyi.values.detach().cpu().tolist(),
             en_iyi.indices.detach().cpu().tolist(),
