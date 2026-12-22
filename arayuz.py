@@ -97,7 +97,8 @@ modelleri_yukle()
 
 CSS = """
 .gradio-container {
-    max-width: 1180px !important;
+    width: calc(100% - 32px) !important;
+    max-width: 1480px !important;
     margin: 24px auto !important;
     background:
         radial-gradient(ellipse at 12% 5%, rgba(43, 190, 205, .20), transparent 32%),
@@ -105,34 +106,30 @@ CSS = """
         linear-gradient(150deg, #071923 0%, #0a2634 50%, #0a1b2a 100%);
     border: 1px solid rgba(125, 220, 232, .18);
     border-radius: 24px;
-    padding: 22px !important;
+    padding: clamp(14px, 2vw, 28px) !important;
+    box-sizing: border-box !important;
     box-shadow: 0 24px 70px rgba(0, 0, 0, .32);
 }
 .hero-card {
-    position: relative;
-    overflow: hidden;
-    padding: 25px 28px;
+    padding: clamp(18px, 2.5vw, 34px);
     border: 1px solid rgba(135, 226, 236, .20);
     border-radius: 20px;
     background: linear-gradient(115deg, rgba(15, 73, 88, .92), rgba(13, 43, 62, .84));
 }
-.hero-card:after {
-    content: "🐠  ·  🫧  ·  🐟";
-    position: absolute;
-    right: 24px;
-    bottom: 18px;
-    color: rgba(208, 249, 250, .58);
-    font-size: 27px;
-    letter-spacing: 12px;
-}
 .hero-title { color: #ecfeff; margin: 0 !important; }
 .hero-subtitle { color: #b9e6eb; margin: 7px 0 0 !important; }
+.content-row { gap: clamp(12px, 1.5vw, 22px); align-items: stretch; }
+.content-row > .column { min-width: 0 !important; }
 .step-card {
     border: 1px solid rgba(142, 220, 230, .17);
     border-radius: 18px;
     background: rgba(10, 35, 49, .78);
-    padding: 18px !important;
+    padding: clamp(14px, 1.5vw, 22px) !important;
+    min-width: 0 !important;
+    overflow: hidden;
 }
+.fish-image { min-width: 0 !important; }
+.fish-image img { max-width: 100% !important; max-height: min(56vh, 560px) !important; object-fit: contain !important; }
 .step-label {
     color: #8de5e9;
     font-size: 12px;
@@ -145,14 +142,17 @@ CSS = """
     border: 0 !important;
     color: white !important;
     font-weight: 700 !important;
+    min-height: 50px;
     box-shadow: 0 8px 24px rgba(21, 184, 180, .25);
 }
 #predict-button:hover { filter: brightness(1.12); }
 .small-note { color: #a8c8d0; font-size: 13px; }
 footer { display: none !important; }
 @media (max-width: 760px) {
-    .gradio-container { margin: 0 !important; padding: 12px !important; }
-    .hero-card:after { opacity: .35; right: 8px; }
+    .gradio-container { width: calc(100% - 12px) !important; margin: 6px auto !important; padding: 12px !important; border-radius: 16px; }
+    .content-row { flex-direction: column !important; gap: 12px !important; }
+    .content-row > .column { width: 100% !important; flex: 1 1 100% !important; }
+    .fish-image img { max-height: 46vh !important; }
 }
 """
 
@@ -166,11 +166,12 @@ with gr.Blocks(
         elem_classes=["hero-card"],
     )
 
-    with gr.Row(equal_height=True):
+    with gr.Row(equal_height=False, elem_classes=["content-row"]):
         with gr.Column(scale=6, elem_classes=["step-card"]):
             gr.Markdown("01 · FOTOĞRAF", elem_classes=["step-label"])
             goruntu_girdisi = gr.Image(
-                type="pil", label="Balık fotoğrafı", height=360
+                type="pil", label="Balık fotoğrafı", height=420,
+                elem_classes=["fish-image"],
             )
         with gr.Column(scale=5, elem_classes=["step-card"]):
             gr.Markdown("02 · MODEL VE TAHMİN", elem_classes=["step-label"])
