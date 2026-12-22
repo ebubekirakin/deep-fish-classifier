@@ -1,0 +1,26 @@
+{
+  "model_adi": "ViT-Tiny",
+  "mimari": "vit_tiny_patch16_224.augreg_in21k_ft_in1k",
+  "class_names": [
+    "Black Sea Sprat",
+    "Gilt Head Bream",
+    "Horse Mackerel",
+    "Red Mullet",
+    "Red Sea Bream",
+    "Sea Bass",
+    "Shrimp",
+    "Striped Red Mullet",
+    "Trout"
+  ],
+  "img_size": 224,
+  "mean": [
+    0.5,
+    0.5,
+    0.5
+  ],
+  "std": [
+    0.5,
+    0.5,
+    0.5
+  ]
+}
