@@ -1,88 +1,94 @@
-# Balık Türü Tespit Sistemi — Sunum ve Konuşma Metni
+# Balık Türü Tahmini — Sade Sunum Metni
 
-## 1. slayt — Projenin adı ve amacı
+## 1. slayt — Proje
 
-**Slaytta yazacaklar**
+**Slaytta**
 
-- Görüntü işleme ile balık türü tespiti
-- Bir fotoğraftan tür tahmini
-- MobileNetV2 ve ViT-Tiny modellerinin karşılaştırılması
+- Balık fotoğrafından tür tahmini
+- İki model: MobileNetV2 ve ViT-Tiny
+- Sonuçları gösteren basit bir arayüz
 
-**Konuşma metni**
+**Anlatım**
 
-Merhaba, projem balık fotoğraflarından tür tahmini yapan basit bir görüntü sınıflandırma sistemidir. Kullanıcı bir fotoğraf yüklediğinde model, fotoğrafın hangi balık türüne benzediğini tahmin eder. Projede iki farklı yapay zekâ modeli kullandım: MobileNetV2 ve ViT-Tiny. Amacım bu modelleri aynı veri üzerinde eğitip sonuçlarını karşılaştırmaktı.
+Merhaba, projem fotoğrafa bakarak balığın türünü tahmin ediyor. Kullanıcı bir fotoğraf yüklüyor ve bilgisayar en çok benzeyen türleri gösteriyor. İki farklı model denedim: MobileNetV2 ve ViT-Tiny. Son bölümde de bu modelleri kolayca denemek için küçük bir arayüz hazırladım.
 
-## 2. slayt — Problem ve amaç
+## 2. slayt — Neyi çözmeye çalıştım?
 
-**Slaytta yazacaklar**
+**Slaytta**
 
-- Fotoğraftan balık türünü otomatik tanıma
-- Görüntüler bilgisayarın anlayacağı sayılara dönüştürülür
-- Model, görüntüdeki örüntülerden sınıfları öğrenir
-- Sonuçlar test verisiyle ölçülür
+- Bilgisayarın fotoğraftaki balığı tanımasını sağlamak
+- Dokuz türü birbirinden ayırmayı denemek
+- Modellerin tahminlerini karşılaştırmak
 
-**Konuşma metni**
+**Anlatım**
 
-Balık türlerini fotoğraftan tanımak insanlar için kolay olabilir; bilgisayarın bunu yapabilmesi için çok sayıda örnek görmesi gerekir. Görüntü işleme, fotoğrafı modelin inceleyebileceği sayısal biçime dönüştürür. Model eğitim sırasında farklı türlere ait görsel özellikleri öğrenmeye çalışır. Sonra daha önce eğitimde kullanılmamış test fotoğraflarındaki başarısı ölçülür.
+Bir fotoğraftaki balık türünü bilgisayarın bulmasını istedim. Bilgisayar fotoğrafa insan gibi bakmıyor; görüntüyü sayılara çevirip bu sayılardaki şekil ve renk örüntülerini öğreniyor. Eğitim sırasında balık fotoğraflarını ve doğru tür adlarını gösterdim. Sonra modelin daha önce eğitimde kullanmadığı fotoğraflarda ne kadar başarılı olduğunu ölçtüm.
 
-## 3. slayt — Veri seti
+## 3. slayt — Fotoğraflar
 
-**Slaytta yazacaklar**
+**Slaytta**
 
-- Kaggle: A Large Scale Fish Dataset
-- Segmentasyon maskeleri sınıflandırma verisine alınmadı
-- 9 ortak balık sınıfı
-- Eğitim: 7.650, doğrulama: 1.350, test: 429 fotoğraf
-- Türler: Black Sea Sprat, Gilt Head Bream, Horse Mackerel, Red Mullet, Red Sea Bream, Sea Bass, Shrimp, Striped Red Mullet ve Trout
+- Kaggle’daki A Large Scale Fish Dataset
+- Dokuz sınıf: çaça, çipura, istavrit, barbunya, kırmızı deniz çipurası, levrek, karides, tekir ve alabalık
+- Train: 7.650, validation: 1.350, test: 429 fotoğraf
 
-**Konuşma metni**
+**Anlatım**
 
-Veri seti, Kaggle’daki A Large Scale Fish Dataset’tir. İçinde balık fotoğraflarının yanında maske görüntüleri de bulunduğu için sınıflandırmada yalnızca gerçek fotoğrafları kullandım. Eğitim ve dış test klasörlerinde ortak olan dokuz tür projeye alındı. Son bölmede 7.650 görüntü eğitim, 1.350 görüntü doğrulama için kullanıldı; ayrı NA_Fish_Dataset klasöründeki 429 görüntü ise test için ayrıldı.
+Fotoğrafları Kaggle’daki A Large Scale Fish Dataset’ten aldım. Veri setinde balık fotoğraflarının yanında siyah beyaz maske dosyaları da vardı; sınıflandırma için gerçek fotoğrafları kullandım. Dokuz ortak tür üzerinde çalıştım. 7.650 fotoğraf modele öğretmek, 1.350 fotoğraf eğitim sırasında kontrol etmek için ayrıldı. Son 429 fotoğrafı da en son test için kullandım.
 
-## 4. slayt — Yöntem
+## 4. slayt — Modeller nasıl çalıştı?
 
-**Slaytta yazacaklar**
+**Slaytta**
 
-- Fotoğraflar 224 × 224 piksele getirildi
-- Eğitimde yatay çevirme, döndürme ve renk değişimi uygulandı
-- Önceden eğitilmiş MobileNetV2 ve ViT-Tiny kullanıldı
-- 5 epoch, batch size 32, AdamW ve Cross-Entropy Loss
-- Öğrenme hızı: 0,0001
+- Fotoğrafları eşit boyuta getirdim
+- MobileNetV2: CNN türünde bir model
+- ViT-Tiny: görüntüyü küçük parçalara ayıran başka bir model
+- İki model de hazır bilgiyle başlayıp balık fotoğraflarına uyarlandı
 
-**Konuşma metni**
+**Anlatım**
 
-Önce bütün fotoğraflar modellerin beklediği 224’e 224 piksel boyutuna getirildi ve normalize edildi. Eğitim sırasında görüntülere küçük rastgele dönüşümler uygulandı; buna veri artırma denir ve modelin aynı görüntünün biraz farklı hâllerini görmesini sağlar. MobileNetV2, görüntüdeki yerel desenleri katmanlar boyunca inceleyen bir CNN modelidir. ViT-Tiny ise görüntüyü küçük parçalara ayırıp bu parçaların ilişkilerini Transformer yapısıyla inceler. İki model de önceden öğrenilmiş ağırlıklardan başladı; bu yönteme transfer learning denir.
+Evet, projede CNN kullandım. CNN, görüntü tanımada kullanılan bir yöntem ailesinin genel adıdır; MobileNetV2 ise bu aileden seçtiğim belirli modelin adıdır. Yani MobileNetV2, kullandığım CNN modelidir. ViT-Tiny ise farklı bir yöntem kullanır: fotoğrafı küçük karelere ayırır ve bu kareleri birlikte değerlendirir. İki model de daha önce başka görüntüler üzerinde eğitilmişti; ben onları balık türlerini tanımaya uyarladım. Fotoğrafları aynı boyuta getirdim ve eğitim sırasında bazılarını hafifçe döndürüp çevirdim ki model farklı görünümleri de görsün.
 
 ## 5. slayt — Sonuçlar
 
-**Slaytta yazacaklar**
+**Slaytta**
 
-| Model | Test doğruluğu | Macro F1 | Eğitim süresi | Parametre | Ağırlık dosyası |
-|---|---:|---:|---:|---:|---:|
-| MobileNetV2 | %98,6 | %98,7 | 9,3 dk | 2.235.401 | 8,8 MB |
-| ViT-Tiny | %100,0 | %100,0 | 9,2 dk | 5.526.153 | 21,1 MB |
+| Model | Testte doğru tahmin | Model dosyası | Eğitim süresi |
+|---|---:|---:|---:|
+| MobileNetV2 (CNN) | %98,6 | 8,8 MB | 9,3 dakika |
+| ViT-Tiny | %100,0 | 21,1 MB | 9,2 dakika |
 
-- MobileNetV2’de hata özellikle Horse Mackerel ve Red Sea Bream sınıflarının duyarlılığında görüldü
-- ViT-Tiny testte 429 fotoğrafın tamamını doğru sınıflandırdı
-- Karışıklık matrisinde köşegen hücreler doğru tahminleri gösterir
+- Testte ViT-Tiny 429 fotoğrafın tamamını doğru bildi
+- MobileNetV2 yaklaşık 6 fotoğrafı yanlış tahmin etti
+- Karışıklık matrisinde çapraz hücreler yanlış tahminleri gösterir
 
-**Konuşma metni**
+**Anlatım**
 
-Test bölümünde MobileNetV2 yüzde 98,6 doğruluk ve yüzde 98,7 Macro F1 elde etti. ViT-Tiny bu testte yüzde 100 doğruluk ve yüzde 100 Macro F1 verdi; yani bu 429 görüntünün tamamını doğru sınıflandırdı. MobileNetV2’nin sınıf raporunda Horse Mackerel ve Red Sea Bream için duyarlılık yüzde 94’tü; bu sınıflardan bazı örnekleri kaçırdı. ViT-Tiny daha yüksek sonuç verdi, ama daha büyük: parametre sayısı yaklaşık 5,5 milyon ve dosyası 21,1 MB; MobileNetV2 ise yaklaşık 2,2 milyon parametre ve 8,8 MB. Karışıklık matrisinde köşegen üzerindeki sayılar doğru sınıfları, köşegen dışındakiler yanlış sınıflandırmaları gösterir.
+Doğruluk, modelin bütün test fotoğraflarının ne kadarını doğru bildiğini söyler. MobileNetV2 yüzde 98,6 doğruluk elde etti; 429 fotoğrafın altısını karıştırdı. ViT-Tiny bu test grubunda 429 fotoğrafın hepsini doğru tahmin etti. Ancak ViT-Tiny’nin dosyası daha büyük: MobileNetV2’nin dosyası 8,8 MB, ViT-Tiny’nin 21,1 MB. Karışıklık matrisinde çapraz çizgi üzerindeki değerler doğru tahminleri, diğer kutular yanlış tahminleri gösterir. Bu sonuçlar yalnızca kullandığım test fotoğrafları için geçerlidir.
 
-## 6. slayt — Demo, sınırlılıklar ve sonuç
+## 6. slayt — Arayüz ve sınırlamalar
 
-**Slaytta yazacaklar**
+**Slaytta**
 
-- Yerel Gradio arayüzü fotoğraf yüklemeyi destekliyor
-- İki model arasında seçim yapılabiliyor
-- Test klasörü aynı Kaggle veri setinin parçası
-- Farklı kaynak ve arka planlarda performans ayrıca ölçülmeli
+- Fotoğraf yükle, model seç, tahminleri gör
+- Arayüz bilgisayarda yerel çalışıyor
+- Test fotoğrafları aynı veri setinin ayrı klasöründen
+- Başka ortam fotoğraflarında model yanılabilir
 
-**Konuşma metni**
+**Anlatım**
 
-Son aşamada modelleri kullanmak için basit bir Gradio arayüzü hazırladım. Fotoğraf yüklenince seçilen model en olası üç sınıfı ve skorlarını gösteriyor. Yüksek test sonucu olumlu olsa da test fotoğrafları tamamen bağımsız, farklı bir veri kaynağından gelmiyor; bunlar aynı Kaggle veri setinin ayrı NA_Fish_Dataset klasöründen. Bu nedenle sonuçlar, internetteki her balık fotoğrafında aynı başarıyı göstereceğini kanıtlamaz. Özellikle arka planı ve çekim koşulu farklı gerçek fotoğraflarda modelin yanılabileceğini gördüm. Daha güvenilir bir sonraki adım, farklı kaynaklardan ve farklı ortamlardan toplanmış, benzer kareleri gruplandırılmış bağımsız fotoğraflarla test etmektir.
+Son olarak yerel çalışan basit bir arayüz hazırladım. Fotoğrafı yüklüyor, MobileNetV2 veya ViT-Tiny’yi seçiyor ve en olası türleri görüyorum. Test için kullandığım fotoğraflar başka bir veri kaynağından değil, aynı Kaggle veri setinin ayrı klasöründen geliyor. Bu yüzden yüzde 100 sonucu model her yeni fotoğrafı doğru bilecek anlamına gelmiyor. Arka planı farklı bir fotoğrafta model yanılabilir; tahmin yüzdesi de kesin doğruluk garantisi değildir.
 
-## Sunumda dikkat edilecek nokta
+## Terimleri kısaca hatırlamak için
 
-Yüzde 100 test doğruluğunu “model her fotoğrafı doğru tanır” diye sunma. Doğru ifade şudur: “ViT-Tiny, bu veri bölmesindeki 429 fotoğrafın tamamını doğru tahmin etti; farklı kaynaklardan gelen fotoğraflardaki genelleme ayrıca test edilmelidir.” Arayüzde gösterilen olasılık değerleri de tahmin skorudur, kesin doğruluk garantisi değildir.
+- **CNN:** Fotoğraflardaki küçük şekil ve desenleri tanımaya çalışan model ailesi.
+- **MobileNetV2:** Bu projede kullandığım CNN modelinin adı; görece hafif bir modeldir.
+- **ViT-Tiny:** Fotoğrafı küçük parçalara bölerek inceleyen ikinci model.
+- **Eğitim:** Modele örnek fotoğraflar gösterip türleri öğrenmesini sağlama işi.
+- **Test:** Eğitim bittikten sonra modelin daha önce görmediği ayrılmış fotoğraflarda denenmesi.
+- **Doğruluk:** Test fotoğraflarının ne kadarının doğru tahmin edildiği.
+- **Macro F1:** Her türün başarısını ayrı ayrı hesaba katan ek bir ölçü. Bu çalışmada MobileNetV2 için %98,7, ViT-Tiny için %100,0 çıktı.
+
+## Hocaya sonuçları anlatırken
+
+“ViT-Tiny bu test bölümünde yüzde 100 doğruluk aldı” demek doğru. “Model her balık fotoğrafını doğru tanır” demek doğru değil; farklı kamera, arka plan ve kaynaklardan gelen fotoğraflarla daha fazla test yapmak gerekir.
